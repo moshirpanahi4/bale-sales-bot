@@ -1,1 +1,250 @@
 
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087b43">
+  <title>ثبت گزارش فروش</title>
+  <script src="https://tapi.bale.ai/miniapp.js?3"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      background: #f3f6f4;
+      color: #202b25;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    .container {
+      max-width: 520px;
+      margin: auto;
+    }
+    .header {
+      background: linear-gradient(135deg,#087b43,#10a45b);
+      color: white;
+      padding: 22px 18px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+    .header h2 { margin: 0 0 9px; font-size: 21px; }
+    .header p { margin: 0; font-size: 13px; opacity: .9; }
+    .store {
+      background: white;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      border: 1px solid #e3ebe5;
+    }
+    .field {
+      background: white;
+      border: 1px solid #e1e9e3;
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .required { color: #d33; }
+    input {
+      width: 100%;
+      border: 1px solid #dce5de;
+      border-radius: 9px;
+      padding: 13px;
+      font-size: 17px;
+      font-family: inherit;
+      outline: none;
+      background: #fbfdfb;
+    }
+    input:focus { border-color: #0a9852; }
+    .hint {
+      display: block;
+      color: #849087;
+      font-size: 11px;
+      margin-top: 7px;
+    }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 16px;
+      background: #087b43;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; }
+    .message {
+      display: none;
+      margin-top: 13px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .error { display: block; background: #fff0ef; color: #b42318; }
+    .success { display: block; background: #e8f7ed; color: #087b43; }
+    .footer {
+      text-align: center;
+      color: #929b94;
+      font-size: 11px;
+      margin: 18px 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <h2>📊 ثبت گزارش فروش</h2>
+      <p>اطلاعات فروش امروز را وارد کنید و گزارش نهایی را بسازید.</p>
+    </div>
+
+    <div class="store" id="storeName">🏪 فروشگاه: در حال دریافت...</div>
+
+    <div class="field">
+      <label>🛒 فروش حضوری <span class="required">*</span></label>
+      <input id="in_person" type="text" inputmode="numeric" placeholder="مثلاً 700">
+      <small class="hint">مبلغ را به میلیون تومان وارد کنید.</small>
+    </div>
+
+    <div class="field">
+      <label>🧾 تعداد تراکنش <span class="required">*</span></label>
+      <input id="transactions" type="text" inputmode="numeric" placeholder="مثلاً 492">
+      <small class="hint">تعداد فاکتورهای ثبت‌شده</small>
+    </div>
+
+    <div class="field">
+      <label>📱 فروش اینترنتی اوکالا <span class="required">*</span></label>
+      <input id="online" type="text" inputmode="numeric" placeholder="مثلاً 45">
+      <small class="hint">مبلغ را به میلیون تومان وارد کنید.</small>
+    </div>
+
+    <div class="field">
+      <label>🎯 هدف فروش امروز</label>
+      <input id="daily_target" type="text" inputmode="numeric" placeholder="اختیاری">
+      <small class="hint">به میلیون تومان؛ در صورت خالی بودن از گزارش حذف می‌شود.</small>
+    </div>
+
+    <div class="field">
+      <label>🛍️ کالا پا صندوقی</label>
+      <input id="checkout_items" type="text" inputmode="numeric" placeholder="اختیاری">
+      <small class="hint">تعداد؛ در صورت خالی بودن حذف می‌شود.</small>
+    </div>
+
+    <div class="field">
+      <label>📲 نصب باشگاه مشتریان</label>
+      <input id="loyalty_installs" type="text" inputmode="numeric" placeholder="اختیاری">
+      <small class="hint">تعداد؛ در صورت خالی بودن حذف می‌شود.</small>
+    </div>
+
+    <button id="submitBtn" onclick="submitReport()">ساخت گزارش نهایی</button>
+    <div id="message" class="message"></div>
+
+    <div class="footer">سامانه گزارش فروش | افق کوروش</div>
+  </main>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const store = params.get("store");
+  document.getElementById("storeName").textContent =
+    "🏪 فروشگاه: " + (store || "فروشگاه تخصیص‌یافته شما");
+
+  function normalizeNumber(value) {
+    return String(value || "")
+      .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+      .replace(/[,\u066C\u066B\s]/g, "")
+      .trim();
+  }
+
+  function showMessage(text, type) {
+    const box = document.getElementById("message");
+    box.textContent = text;
+    box.className = "message " + type;
+  }
+
+  function submitReport() {
+    const fields = [
+      "in_person",
+      "transactions",
+      "online",
+      "daily_target",
+      "checkout_items",
+      "loyalty_installs"
+    ];
+
+    const values = {};
+
+    for (const field of fields) {
+      const raw = normalizeNumber(document.getElementById(field).value);
+
+      if (raw === "") continue;
+
+      if (!/^\d+$/.test(raw)) {
+        showMessage("لطفاً فقط عدد صحیح و غیرمنفی وارد کنید.", "error");
+        document.getElementById(field).focus();
+        return;
+      }
+
+      const number = Number(raw);
+
+      if (!Number.isSafeInteger(number) || number > 1000000000000) {
+        showMessage("یکی از اعداد واردشده بیش از حد مجاز است.", "error");
+        return;
+      }
+
+      if (number === 0 &&
+          ["daily_target", "checkout_items", "loyalty_installs"].includes(field)) {
+        continue;
+      }
+
+      values[field] = number;
+    }
+
+    const required = ["in_person", "transactions", "online"];
+    for (const field of required) {
+      if (!values[field] || values[field] <= 0) {
+        showMessage("فروش حضوری، تعداد تراکنش و فروش اوکالا الزامی هستند.", "error");
+        document.getElementById(field).focus();
+        return;
+      }
+    }
+
+    const app = window.Bale && window.Bale.WebApp
+      ? window.Bale.WebApp
+      : null;
+
+    if (!app || typeof app.sendData !== "function") {
+      showMessage("این فرم باید از داخل دکمه مینی‌اپ در ربات بله باز شود.", "error");
+      return;
+    }
+
+    const payload = {
+      type: "sales_report",
+      version: 1,
+      values: values
+    };
+
+    document.getElementById("submitBtn").disabled = true;
+    document.getElementById("submitBtn").textContent = "در حال ارسال گزارش...";
+
+    try {
+      app.sendData(JSON.stringify(payload));
+    } catch (error) {
+      document.getElementById("submitBtn").disabled = false;
+      document.getElementById("submitBtn").textContent = "ساخت گزارش نهایی";
+      showMessage("ارسال انجام نشد. دوباره تلاش کنید.", "error");
+    }
+  }
+</script>
+</body>
+</html>
