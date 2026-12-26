@@ -1,250 +1,142 @@
-
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#087b43">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07877d">
   <title>ثبت گزارش فروش</title>
   <script src="https://tapi.bale.ai/miniapp.js?3"></script>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 18px;
-      background: #f3f6f4;
-      color: #202b25;
-      font-family: Tahoma, Arial, sans-serif;
-    }
-    .container {
-      max-width: 520px;
-      margin: auto;
-    }
-    .header {
-      background: linear-gradient(135deg,#087b43,#10a45b);
-      color: white;
-      padding: 22px 18px;
-      border-radius: 18px;
-      margin-bottom: 18px;
-    }
-    .header h2 { margin: 0 0 9px; font-size: 21px; }
-    .header p { margin: 0; font-size: 13px; opacity: .9; }
-    .store {
-      background: white;
-      border-radius: 12px;
-      padding: 13px;
-      margin-bottom: 15px;
-      font-size: 14px;
-      border: 1px solid #e3ebe5;
-    }
-    .field {
-      background: white;
-      border: 1px solid #e1e9e3;
-      border-radius: 13px;
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-    .required { color: #d33; }
-    input {
-      width: 100%;
-      border: 1px solid #dce5de;
-      border-radius: 9px;
-      padding: 13px;
-      font-size: 17px;
-      font-family: inherit;
-      outline: none;
-      background: #fbfdfb;
-    }
-    input:focus { border-color: #0a9852; }
-    .hint {
-      display: block;
-      color: #849087;
-      font-size: 11px;
-      margin-top: 7px;
-    }
-    button {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 16px;
-      background: #087b43;
-      color: white;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: bold;
-      margin-top: 8px;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .6; }
-    .message {
-      display: none;
-      margin-top: 13px;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-    .error { display: block; background: #fff0ef; color: #b42318; }
-    .success { display: block; background: #e8f7ed; color: #087b43; }
-    .footer {
-      text-align: center;
-      color: #929b94;
-      font-size: 11px;
-      margin: 18px 0 8px;
-    }
+    :root{--green:#07877d;--green-dark:#066e67;--bg:#f4f8f8;--text:#202b2b;--muted:#758181;--line:#c8d8d6;--card:#fff;--danger:#b42318}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:16px}
+    .wrap{max-width:620px;margin:0 auto;padding:18px 18px calc(28px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px;gap:12px}
+    h1{font-size:25px;margin:0;font-weight:800}.logo{width:48px;height:48px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 3px 8px #0002}
+    .sub{color:var(--muted);line-height:1.9;margin:0 0 20px;font-size:14px}
+    .store{background:#e5f2f0;border:1px solid #c8e2de;border-radius:12px;padding:13px 14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .store small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.store strong{font-size:16px}
+    .field{margin:0 0 17px}.field label{display:block;font-weight:700;margin:0 0 8px;font-size:15px}
+    .field input{width:100%;border:0;border-bottom:2px solid var(--green);border-radius:0;background:transparent;padding:12px 10px;font:18px Tahoma,Arial,sans-serif;color:var(--text);outline:none;min-height:48px;direction:ltr;text-align:right}
+    .field input:focus{border-bottom-color:var(--green-dark);background:#eaf4f2}.field input::placeholder{color:#9aa6a5}
+    .hint{font-size:11px;color:var(--muted);margin-top:5px}
+    .optional{color:var(--muted);font-weight:400;font-size:12px}
+    .error{display:none;color:var(--danger);background:#fff0ef;border-radius:9px;padding:10px 12px;margin:8px 0 14px;font-size:13px;line-height:1.8}
+    button{width:100%;border:0;border-radius:9px;background:var(--green);color:#fff;font:700 18px Tahoma,Arial,sans-serif;padding:16px 12px;min-height:54px;box-shadow:0 3px 7px #0002;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:12px}
+    @media(prefers-color-scheme:dark){:root{--bg:#111a19;--text:#edf5f4;--muted:#aab8b6;--line:#435653;--card:#1b2927} .store{background:#183632;border-color:#28534d}.field input:focus{background:#1b302d}}
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="header">
-      <h2>📊 ثبت گزارش فروش</h2>
-      <p>اطلاعات فروش امروز را وارد کنید و گزارش نهایی را بسازید.</p>
-    </div>
-
-    <div class="store" id="storeName">🏪 فروشگاه: در حال دریافت...</div>
-
-    <div class="field">
-      <label>🛒 فروش حضوری <span class="required">*</span></label>
-      <input id="in_person" type="text" inputmode="numeric" placeholder="مثلاً 700">
-      <small class="hint">مبلغ را به میلیون تومان وارد کنید.</small>
-    </div>
-
-    <div class="field">
-      <label>🧾 تعداد تراکنش <span class="required">*</span></label>
-      <input id="transactions" type="text" inputmode="numeric" placeholder="مثلاً 492">
-      <small class="hint">تعداد فاکتورهای ثبت‌شده</small>
-    </div>
-
-    <div class="field">
-      <label>📱 فروش اینترنتی اوکالا <span class="required">*</span></label>
-      <input id="online" type="text" inputmode="numeric" placeholder="مثلاً 45">
-      <small class="hint">مبلغ را به میلیون تومان وارد کنید.</small>
-    </div>
-
-    <div class="field">
-      <label>🎯 هدف فروش امروز</label>
-      <input id="daily_target" type="text" inputmode="numeric" placeholder="اختیاری">
-      <small class="hint">به میلیون تومان؛ در صورت خالی بودن از گزارش حذف می‌شود.</small>
-    </div>
-
-    <div class="field">
-      <label>🛍️ کالا پا صندوقی</label>
-      <input id="checkout_items" type="text" inputmode="numeric" placeholder="اختیاری">
-      <small class="hint">تعداد؛ در صورت خالی بودن حذف می‌شود.</small>
-    </div>
-
-    <div class="field">
-      <label>📲 نصب باشگاه مشتریان</label>
-      <input id="loyalty_installs" type="text" inputmode="numeric" placeholder="اختیاری">
-      <small class="hint">تعداد؛ در صورت خالی بودن حذف می‌شود.</small>
-    </div>
-
-    <button id="submitBtn" onclick="submitReport()">ساخت گزارش نهایی</button>
-    <div id="message" class="message"></div>
-
-    <div class="footer">سامانه گزارش فروش | افق کوروش</div>
+  <main class="wrap">
+    <header><h1>📊 مدیر گزارش فروش</h1><div class="logo">OK</div></header>
+    <p class="sub">مقادیر امروز را وارد کنید تا گزارش آماده کپی یا اشتراک‌گذاری شود.</p>
+    <section class="store"><div><small>نام فروشگاه</small><strong id="storeName">فروشگاه تخصیص‌یافته به حساب شما</strong></div><span>🏪</span></section>
+    <form id="salesForm" novalidate>
+      <div class="field"><label for="in_person">فروش حضوری (میلیون تومان) *</label><input id="in_person" inputmode="numeric" autocomplete="off" placeholder="مثلاً 700" required></div>
+      <div class="field"><label for="transactions">تعداد تراکنش *</label><input id="transactions" inputmode="numeric" autocomplete="off" placeholder="مثلاً 492" required></div>
+      <div class="field"><label for="online">فروش اینترنتی اوکالا (میلیون تومان) *</label><input id="online" inputmode="numeric" autocomplete="off" placeholder="مثلاً 45" required></div>
+      <div class="field"><label for="daily_target">هدف فروش امروز (میلیون تومان) <span class="optional">اختیاری</span></label><input id="daily_target" inputmode="numeric" autocomplete="off" placeholder="در صورت نداشتن هدف خالی بگذارید"></div>
+      <div class="field"><label for="checkout_items">کالا پا صندوقی (تعداد) <span class="optional">اختیاری</span></label><input id="checkout_items" inputmode="numeric" autocomplete="off" placeholder="مثلاً 15"></div>
+      <div class="field"><label for="checkout_weight">کالا پا صندوقی (وزن به کیلوگرم) <span class="optional">اختیاری</span></label><input id="checkout_weight" inputmode="decimal" autocomplete="off" placeholder="مثلاً 12.5"></div>
+      <div class="field"><label for="loyalty_installs">نصب باشگاه مشتریان (عدد) <span class="optional">اختیاری</span></label><input id="loyalty_installs" inputmode="numeric" autocomplete="off" placeholder="اختیاری"></div>
+      <div id="error" class="error" role="alert"></div>
+      <button id="submitBtn" type="submit">ساخت گزارش</button>
+      <div class="foot">مبالغ به میلیون تومان وارد شوند؛ مثال ۷۰۰ یعنی ۷۰۰,۰۰۰,۰۰۰ تومان.</div>
+    </form>
   </main>
-
 <script>
+(function(){
+  const app = window.Bale && window.Bale.WebApp ? window.Bale.WebApp : null;
+  if(app){ try{app.ready(); app.expand(); app.setHeaderColor('#07877d');}catch(e){} }
   const params = new URLSearchParams(location.search);
-  const store = params.get("store");
-  document.getElementById("storeName").textContent =
-    "🏪 فروشگاه: " + (store || "فروشگاه تخصیص‌یافته شما");
+  const store = params.get('store');
+  if(store) document.getElementById('storeName').textContent = store;
 
-  function normalizeNumber(value) {
-    return String(value || "")
-      .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-      .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-      .replace(/[,\u066C\u066B\s]/g, "")
+  const integerIds=['in_person','transactions','online','daily_target','checkout_items','loyalty_installs'];
+  const fa='۰۱۲۳۴۵۶۷۸۹', ar='٠١٢٣٤٥٦٧٨٩';
+  function digits(s){
+    return String(s||'')
+      .replace(/[۰-۹]/g,d=>String(fa.indexOf(d)))
+      .replace(/[٠-٩]/g,d=>String(ar.indexOf(d)))
       .trim();
   }
-
-  function showMessage(text, type) {
-    const box = document.getElementById("message");
-    box.textContent = text;
-    box.className = "message " + type;
+  function normalizeInteger(s){ return digits(s).replace(/[٬,،\s]/g,''); }
+  function normalizeWeight(s){
+    return digits(s).replace(/[٫،,]/g,'.').replace(/\s/g,'');
+  }
+  function showError(msg){
+    const el=document.getElementById('error');
+    el.textContent=msg;
+    el.style.display='block';
   }
 
-  function submitReport() {
-    const fields = [
-      "in_person",
-      "transactions",
-      "online",
-      "daily_target",
-      "checkout_items",
-      "loyalty_installs"
-    ];
+  document.getElementById('salesForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const error=document.getElementById('error');
+    error.style.display='none';
+    const data={};
 
-    const values = {};
-
-    for (const field of fields) {
-      const raw = normalizeNumber(document.getElementById(field).value);
-
-      if (raw === "") continue;
-
-      if (!/^\d+$/.test(raw)) {
-        showMessage("لطفاً فقط عدد صحیح و غیرمنفی وارد کنید.", "error");
-        document.getElementById(field).focus();
-        return;
-      }
-
-      const number = Number(raw);
-
-      if (!Number.isSafeInteger(number) || number > 1000000000000) {
-        showMessage("یکی از اعداد واردشده بیش از حد مجاز است.", "error");
-        return;
-      }
-
-      if (number === 0 &&
-          ["daily_target", "checkout_items", "loyalty_installs"].includes(field)) {
+    for(const id of integerIds){
+      const raw=normalizeInteger(document.getElementById(id).value);
+      if(raw===''){
+        if(['in_person','transactions','online'].includes(id)){
+          showError('لطفاً سه فیلد فروش حضوری، تعداد تراکنش و فروش اوکالا را تکمیل کنید.');
+          document.getElementById(id).focus();
+          return;
+        }
         continue;
       }
-
-      values[field] = number;
-    }
-
-    const required = ["in_person", "transactions", "online"];
-    for (const field of required) {
-      if (!values[field] || values[field] <= 0) {
-        showMessage("فروش حضوری، تعداد تراکنش و فروش اوکالا الزامی هستند.", "error");
-        document.getElementById(field).focus();
+      if(!/^\d+$/.test(raw)){
+        showError('لطفاً در فیلدهای عددی فقط عدد صحیح وارد کنید.');
+        document.getElementById(id).focus();
         return;
       }
+      const n=Number(raw);
+      if(!Number.isSafeInteger(n)||n<0){
+        showError('عدد واردشده معتبر نیست.');
+        document.getElementById(id).focus();
+        return;
+      }
+      if(['in_person','transactions','online'].includes(id)&&n===0){
+        showError('سه فیلد اصلی باید بزرگ‌تر از صفر باشند.');
+        document.getElementById(id).focus();
+        return;
+      }
+      if(n>0) data[id]=n;
     }
 
-    const app = window.Bale && window.Bale.WebApp
-      ? window.Bale.WebApp
-      : null;
+    const weightRaw=normalizeWeight(document.getElementById('checkout_weight').value);
+    if(weightRaw!==''){
+      if(!/^\d+(?:\.\d{1,3})?$/.test(weightRaw)){
+        showError('وزن پا صندوقی را به‌صورت عدد معتبر وارد کنید؛ مثال: 12.5');
+        document.getElementById('checkout_weight').focus();
+        return;
+      }
+      const weight=Number(weightRaw);
+      if(!Number.isFinite(weight)||weight<=0){
+        showError('وزن پا صندوقی باید بزرگ‌تر از صفر باشد.');
+        document.getElementById('checkout_weight').focus();
+        return;
+      }
+      data.checkout_weight=weight;
+    }
 
-    if (!app || typeof app.sendData !== "function") {
-      showMessage("این فرم باید از داخل دکمه مینی‌اپ در ربات بله باز شود.", "error");
+    if(!app || typeof app.sendData!=='function'){
+      showError('این فرم باید از داخل پیام‌رسان بله و از دکمه ربات باز شود.');
       return;
     }
-
-    const payload = {
-      type: "sales_report",
-      version: 1,
-      values: values
-    };
-
-    document.getElementById("submitBtn").disabled = true;
-    document.getElementById("submitBtn").textContent = "در حال ارسال گزارش...";
-
-    try {
-      app.sendData(JSON.stringify(payload));
-    } catch (error) {
-      document.getElementById("submitBtn").disabled = false;
-      document.getElementById("submitBtn").textContent = "ساخت گزارش نهایی";
-      showMessage("ارسال انجام نشد. دوباره تلاش کنید.", "error");
+    const btn=document.getElementById('submitBtn');
+    btn.disabled=true;
+    btn.textContent='در حال ارسال گزارش…';
+    try{
+      app.sendData(JSON.stringify({type:'sales_report',version:1,values:data}));
+    }catch(err){
+      btn.disabled=false;
+      btn.textContent='ساخت گزارش';
+      showError('ارسال اطلاعات انجام نشد. دوباره تلاش کنید.');
     }
-  }
+  });
+})();
 </script>
 </body>
 </html>
